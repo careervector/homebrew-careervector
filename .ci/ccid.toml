@@ -5,8 +5,11 @@ project = "homebrew-careervector"
 # resolve/cargo-update excluded per prior-cohort rule.
 [checks.verify]
 kind = "commands"
-commands = [["bash", ".ci/verify.sh"]]
-cache_tools = [["rustc", "-vV"], ["cargo", "--version"], ["python3", "--version"], ["ruby", "--version"], ["rustup", "run", "nightly", "rustc", "-vV"], ["rustup", "run", "nightly", "cargo", "llvm-cov", "--version"]]
+commands = [
+  ["ruby", "-c", "Formula/careervector.rb"],
+  ["ruby", "-c", "Formula/careervector-tui.rb"],
+]
+cache_tools = [["rustc", "-vV"], ["cargo", "--version"], ["python3", "--version"], ["ruby", "--version"]]
 cache_outputs = []
 
 [render]
@@ -16,4 +19,9 @@ scheduler = "forgejo"
 runs_on = "linux"
 checks = ["verify"]
 workflow = "ci"
-command = ["bash", ".ci/run-cached.sh"]
+command = ["ccid:run-declared-checks"]
+
+[runtime]
+tools = ["python3", "ruby"]
+
+[toolchain]
