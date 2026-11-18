@@ -9,7 +9,7 @@ commands = [
   ["ruby", "-c", "Formula/careervector.rb"],
   ["ruby", "-c", "Formula/careervector-tui.rb"],
 ]
-cache_tools = [["rustc", "-vV"], ["cargo", "--version"], ["python3", "--version"], ["ruby", "--version"]]
+cache_tools = [["rustc", "-vV"], ["cargo", "--version"], ["ruby", "--version"]]
 cache_outputs = []
 
 [render]
@@ -22,6 +22,6 @@ workflow = "ci"
 command = ["ccid:run-declared-checks"]
 
 [runtime]
-tools = ["python3", "ruby"]
+tools = ["ruby"]
 
 [toolchain]
