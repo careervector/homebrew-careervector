@@ -6,6 +6,7 @@ Linux x86-64 binary formulas. The TUI installs the `careervector` terminal comma
 brew tap corbet-labs/careervector https://github.com/julian-corbet/homebrew-careervector
 brew install corbet-labs/careervector/careervector
 brew install corbet-labs/careervector/careervector-tui
+brew install corbet-labs/careervector/careervector-cli   # the `cv` command, v0.2.0 (Linux and macOS, x86-64 and ARM64)
 ```
 
 Requires system GLIBC 2.39 or newer. The formulas install verified release archives and Homebrew GUI dependencies, with no application compilation. Native macOS packages are not available yet.
